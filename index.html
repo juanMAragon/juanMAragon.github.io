@@ -234,7 +234,8 @@
     .band::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 22px 22px; }
     .band .container { position: relative; }
     .band .sec-head h2 { color: #fff; }
-    .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; perspective: 900px; }
+    .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; perspective: 900px; }
+    @media (max-width: 960px) and (min-width: 761px) { .badges { grid-template-columns: repeat(2, 1fr); } }
     .badge {
       text-align: center; padding: 28px 20px 22px; border-radius: var(--radius);
       background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
@@ -514,7 +515,7 @@
     <div class="container">
       <div class="grid4 reveal">
         <div class="stat"><div class="n" data-count="4"><span>0</span><small>+</small></div><div class="l">Years in data engineering</div></div>
-        <div class="stat"><div class="n" data-count="7"><span>0</span></div><div class="l">Trainings &amp; badges</div></div>
+        <div class="stat"><div class="n" data-count="8"><span>0</span></div><div class="l">Trainings &amp; badges</div></div>
         <div class="stat"><div class="n" data-count="108"><span>0</span><small>/110</small></div><div class="l">MSc Data Science GPA</div></div>
         <div class="stat"><div class="n">ICCV<small>'23</small></div><div class="l">Publication contributor</div></div>
       </div>
@@ -603,6 +604,13 @@
         <div class="swipe-hint"><i class="fa-solid fa-hand-pointer"></i> Swipe <i class="fa-solid fa-arrow-right-long"></i></div>
         <div class="badges">
           <div class="badge reveal">
+            <img src="assets/img/badges/lakeflow-declarative-pipelines.png" alt="Databricks badge: Build Data Pipelines with Lakeflow Spark Declarative Pipelines">
+            <div class="kind">Knowledge Badge</div>
+            <h3>Build Data Pipelines with Lakeflow Spark Declarative Pipelines</h3>
+            <div class="date">November 27, 2026</div>
+            <div class="links"><a href="https://credentials.databricks.com/f16e1f85-f17b-41d5-b017-324959e5eca4" target="_blank" rel="noopener" data-umami-event-item="Lakeflow Declarative Pipelines" data-umami-event="Verify credential"><i class="fa-solid fa-circle-check"></i> Verify</a></div>
+          </div>
+          <div class="badge reveal">
             <img src="assets/img/badges/lakeflow-jobs.png" alt="Databricks badge: Deploy Workloads with Lakeflow Jobs">
             <div class="kind">Knowledge Badge</div>
             <h3>Deploy Workloads with Lakeflow Jobs</h3>
@@ -640,6 +648,11 @@
           <button data-f="cloud">Cloud</button>
         </div>
         <div class="certs">
+          <a class="card cert reveal" data-cat="databricks" href="https://credentials.databricks.com/f16e1f85-f17b-41d5-b017-324959e5eca4" target="_blank" rel="noopener" data-umami-event-item="Lakeflow Declarative Pipelines" data-umami-event="Verify credential">
+            <div class="logo db"><i class="fa-solid fa-layer-group"></i></div>
+            <div><div class="t">Build Data Pipelines with Lakeflow Spark Declarative Pipelines<span class="new">NEW</span></div><div class="s">Databricks Academy · Nov 2026</div></div>
+            <span class="go">Verify <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
           <a class="card cert reveal" data-cat="databricks" href="https://credentials.databricks.com/b9c8bd0d-ccf9-4fcb-9f74-649759612424" target="_blank" rel="noopener" data-umami-event-item="Lakeflow Jobs" data-umami-event="Verify credential">
             <div class="logo db"><i class="fa-solid fa-layer-group"></i></div>
             <div><div class="t">Deploy Workloads with Lakeflow Jobs<span class="new">NEW</span></div><div class="s">Databricks Academy · Nov 2026</div></div>
