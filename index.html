@@ -234,19 +234,20 @@
     .band::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 22px 22px; }
     .band .container { position: relative; }
     .band .sec-head h2 { color: #fff; }
-    .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; perspective: 900px; }
+    .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
     @media (max-width: 960px) and (min-width: 761px) { .badges { grid-template-columns: repeat(2, 1fr); } }
     .badge {
       text-align: center; padding: 28px 20px 22px; border-radius: var(--radius);
       background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
-      transition: transform .15s ease-out, background .3s, border-color .3s; transform-style: preserve-3d;
+      transition: transform .15s ease-out, background .3s, border-color .3s; transform-style: preserve-3d; perspective: 900px;
     }
     .badge:hover { background: rgba(255,255,255,.09); border-color: var(--third); }
     .badge img { width: 150px; height: 150px; object-fit: contain; filter: drop-shadow(0 12px 20px rgba(0,0,0,.35)); transform: translateZ(40px); }
     .badge h3 { color: #fff; font-size: 1.05rem; margin: 16px 0 4px; }
     .badge .kind { color: var(--third); font-weight: 900; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
     .badge .date { font-size: .85rem; }
-    .badge .links { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+    .badge { display: flex; flex-direction: column; align-items: center; }
+    .badge .links { display: flex; justify-content: center; gap: 10px; margin-top: auto; padding-top: 14px; }
     .badge .links a { font-size: .82rem; font-weight: 900; color: #fff; border: 1px solid rgba(255,255,255,.35); padding: 6px 14px; border-radius: 999px; transition: background .2s, border-color .2s; }
     .badge .links a:hover { background: var(--third); border-color: var(--third); }
 
@@ -878,7 +879,7 @@
           b.addEventListener('mousemove', function (ev) {
             var r = b.getBoundingClientRect();
             var x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
-            b.style.transform = 'rotateY(' + (x * 16) + 'deg) rotateX(' + (-y * 16) + 'deg)';
+            b.style.transform = 'perspective(900px) rotateY(' + (x * 16) + 'deg) rotateX(' + (-y * 16) + 'deg)';
           });
           b.addEventListener('mouseleave', function () { b.style.transform = ''; });
         });
