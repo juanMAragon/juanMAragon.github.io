@@ -234,8 +234,30 @@
     .band::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 22px 22px; }
     .band .container { position: relative; }
     .band .sec-head h2 { color: #fff; }
-    .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-    @media (max-width: 960px) and (min-width: 761px) { .badges { grid-template-columns: repeat(2, 1fr); } }
+    .carousel { position: relative; }
+    .badges {
+      display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      padding: 6px 2px 20px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent;
+      --fl: 0px; --fr: 36px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+              mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+    }
+    .badges::-webkit-scrollbar { height: 6px; }
+    .badges::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 6px; }
+    .badges > .badge { flex: 0 0 calc((100% - 66px) / 3.4); scroll-snap-align: start; }
+    @media (max-width: 960px) and (min-width: 761px) { .badges > .badge { flex-basis: calc((100% - 22px) / 2.3); } }
+    .car-btn {
+      position: absolute; top: 42%; transform: translateY(-50%); z-index: 3;
+      width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+      background: var(--third); color: #fff; font-size: 1.05rem; display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,.35); transition: opacity .2s, transform .2s;
+    }
+    .car-btn:hover { transform: translateY(-50%) scale(1.08); }
+    .car-btn:disabled { opacity: 0; pointer-events: none; }
+    .car-btn.prev { left: -20px; }
+    .car-btn.next { right: -20px; }
+    .car-count { text-align: right; font-size: .8rem; font-weight: 900; color: #9fb6e6; letter-spacing: .06em; margin-top: -4px; }
+    .badge img.wide { width: 200px; height: 150px; object-fit: contain; }
     .badge {
       text-align: center; padding: 28px 20px 22px; border-radius: var(--radius);
       background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
@@ -269,6 +291,7 @@
     .cert .logo.aws { background: #232F3E; }
     .cert .logo.udemy { background: #5624D0; }
     .cert .logo.db { background: #FF3621; }
+    .cert .logo.google { background: #fff; color: #4285F4; border: 1px solid #dadce0; }
     .cert .t { color: var(--emphasis); font-weight: 900; line-height: 1.3; }
     .cert .s { font-size: .85rem; color: var(--secondary); font-weight: 700; }
     .cert .go { margin-left: auto; color: var(--third); font-size: .9rem; white-space: nowrap; font-weight: 900; }
@@ -397,6 +420,9 @@
       }
       .skills::-webkit-scrollbar, .badges::-webkit-scrollbar, .works::-webkit-scrollbar { display: none; }
       .skills > *, .badges > *, .works > * { scroll-snap-align: start; flex: 0 0 78%; }
+      .badges { flex-wrap: nowrap; justify-content: flex-start; -webkit-mask-image: none; mask-image: none; }
+      .car-btn, .car-count { display: none; }
+      .badges > .badge { flex: 0 0 78%; }
       .works > * { flex-basis: 64%; }
 
       .skill { padding: 18px; }
@@ -516,7 +542,7 @@
     <div class="container">
       <div class="grid4 reveal">
         <div class="stat"><div class="n" data-count="4"><span>0</span><small>+</small></div><div class="l">Years in data engineering</div></div>
-        <div class="stat"><div class="n" data-count="8"><span>0</span></div><div class="l">Trainings &amp; badges</div></div>
+        <div class="stat"><div class="n" data-count="11"><span>0</span></div><div class="l">Trainings &amp; badges</div></div>
         <div class="stat"><div class="n" data-count="108"><span>0</span><small>/110</small></div><div class="l">MSc Data Science GPA</div></div>
         <div class="stat"><div class="n">ICCV<small>'23</small></div><div class="l">Publication contributor</div></div>
       </div>
@@ -601,9 +627,40 @@
     <!-- ===== BADGES ===== -->
     <div class="band" id="badges">
       <div class="container">
-        <div class="sec-head reveal"><span class="eyebrow">Verified by Databricks</span><h2>Databricks Badges</h2></div>
+        <div class="sec-head reveal"><span class="eyebrow">Verified credentials</span><h2>Badges</h2></div>
         <div class="swipe-hint"><i class="fa-solid fa-hand-pointer"></i> Swipe <i class="fa-solid fa-arrow-right-long"></i></div>
+        <div class="carousel">
+        <button class="car-btn prev" aria-label="Previous badges"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="car-btn next" aria-label="Next badges"><i class="fa-solid fa-chevron-right"></i></button>
         <div class="badges">
+          <div class="badge reveal">
+            <img src="assets/img/badges/lakehouse-architecture-fundamentals.png" alt="Databricks badge: Lakehouse Architecture Fundamentals">
+            <div class="kind">Academy Accreditation</div>
+            <h3>Lakehouse Architecture Fundamentals</h3>
+            <div class="date">December 5, 2026</div>
+            <div class="links">
+              <a href="https://credentials.databricks.com/9ea207f9-68a5-496e-ae85-3b5ff7bcd841" target="_blank" rel="noopener" data-umami-event-item="Lakehouse Architecture Fundamentals" data-umami-event="Verify credential"><i class="fa-solid fa-circle-check"></i> Verify</a>
+              <a href="assets/docs/certificates/lakehouse-architecture-fundamentals.pdf" target="_blank" rel="noopener" data-umami-event-item="lakehouse-architecture-fundamentals" data-umami-event="Certificate PDF"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+            </div>
+          </div>
+          <div class="badge reveal">
+            <img src="assets/img/badges/google-bigquery-ml.png" class="wide" alt="Google Cloud skill badge: Engineer Data for Predictive Modeling with BigQuery ML">
+            <div class="kind">Google Cloud · Skill Badge</div>
+            <h3>Engineer Data for Predictive Modeling with BigQuery ML</h3>
+            <div class="date">December 5, 2026</div>
+            <div class="links">
+              <a href="https://www.credly.com/badges/3f3645be-782e-42f5-9d2d-e117aa77d6b0/public_url" target="_blank" rel="noopener" data-umami-event-item="Google BigQuery ML" data-umami-event="Verify credential"><i class="fa-solid fa-circle-check"></i> Verify</a>
+            </div>
+          </div>
+          <div class="badge reveal">
+            <img src="assets/img/badges/devops-essentials.png" alt="Databricks badge: DevOps Essentials for Data Engineering">
+            <div class="kind">Knowledge Badge</div>
+            <h3>DevOps Essentials for Data Engineering</h3>
+            <div class="date">December 4, 2026</div>
+            <div class="links">
+              <a href="https://credentials.databricks.com/af3623b0-e8d2-42d8-a9fb-7b754c418d84" target="_blank" rel="noopener" data-umami-event-item="DevOps Essentials" data-umami-event="Verify credential"><i class="fa-solid fa-circle-check"></i> Verify</a>
+            </div>
+          </div>
           <div class="badge reveal">
             <img src="assets/img/badges/lakeflow-declarative-pipelines.png" alt="Databricks badge: Build Data Pipelines with Lakeflow Spark Declarative Pipelines">
             <div class="kind">Knowledge Badge</div>
@@ -636,6 +693,8 @@
             </div>
           </div>
         </div>
+        <div class="car-count" aria-hidden="true"></div>
+        </div>
       </div>
     </div>
 
@@ -649,6 +708,21 @@
           <button data-f="cloud">Cloud</button>
         </div>
         <div class="certs">
+          <a class="card cert reveal" data-cat="databricks" href="https://credentials.databricks.com/9ea207f9-68a5-496e-ae85-3b5ff7bcd841" target="_blank" rel="noopener" data-umami-event-item="Lakehouse Architecture Fundamentals" data-umami-event="Verify credential">
+            <div class="logo db"><i class="fa-solid fa-layer-group"></i></div>
+            <div><div class="t">Academy Accreditation – Lakehouse Architecture Fundamentals<span class="new">NEW</span></div><div class="s">Databricks Academy · Dec 2026</div></div>
+            <span class="go">Verify <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+          <a class="card cert reveal" data-cat="cloud" href="https://www.credly.com/badges/3f3645be-782e-42f5-9d2d-e117aa77d6b0/public_url" target="_blank" rel="noopener" data-umami-event-item="Google BigQuery ML" data-umami-event="Verify credential">
+            <div class="logo google"><i class="fa-brands fa-google"></i></div>
+            <div><div class="t">Engineer Data for Predictive Modeling with BigQuery ML<span class="new">NEW</span></div><div class="s">Google Cloud Skill Badge · Dec 2026</div></div>
+            <span class="go">Verify <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+          <a class="card cert reveal" data-cat="databricks" href="https://credentials.databricks.com/af3623b0-e8d2-42d8-a9fb-7b754c418d84" target="_blank" rel="noopener" data-umami-event-item="DevOps Essentials" data-umami-event="Verify credential">
+            <div class="logo db"><i class="fa-solid fa-layer-group"></i></div>
+            <div><div class="t">DevOps Essentials for Data Engineering<span class="new">NEW</span></div><div class="s">Databricks Academy · Dec 2026</div></div>
+            <span class="go">Verify <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
           <a class="card cert reveal" data-cat="databricks" href="https://credentials.databricks.com/f16e1f85-f17b-41d5-b017-324959e5eca4" target="_blank" rel="noopener" data-umami-event-item="Lakeflow Declarative Pipelines" data-umami-event="Verify credential">
             <div class="logo db"><i class="fa-solid fa-layer-group"></i></div>
             <div><div class="t">Build Data Pipelines with Lakeflow Spark Declarative Pipelines<span class="new">NEW</span></div><div class="s">Databricks Academy · Nov 2026</div></div>
@@ -656,12 +730,12 @@
           </a>
           <a class="card cert reveal" data-cat="databricks" href="https://credentials.databricks.com/b9c8bd0d-ccf9-4fcb-9f74-649759612424" target="_blank" rel="noopener" data-umami-event-item="Lakeflow Jobs" data-umami-event="Verify credential">
             <div class="logo db"><i class="fa-solid fa-layer-group"></i></div>
-            <div><div class="t">Deploy Workloads with Lakeflow Jobs<span class="new">NEW</span></div><div class="s">Databricks Academy · Nov 2026</div></div>
+            <div><div class="t">Deploy Workloads with Lakeflow Jobs</div><div class="s">Databricks Academy · Nov 2026</div></div>
             <span class="go">Verify <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           </a>
           <a class="card cert reveal" data-cat="databricks" href="https://credentials.databricks.com/d30f7025-c1dd-445c-a088-cbcf19896d4f" target="_blank" rel="noopener" data-umami-event-item="Lakeflow Connect" data-umami-event="Verify credential">
             <div class="logo db"><i class="fa-solid fa-layer-group"></i></div>
-            <div><div class="t">Data Ingestion with Lakeflow Connect<span class="new">NEW</span></div><div class="s">Databricks Academy · Oct 2026</div></div>
+            <div><div class="t">Data Ingestion with Lakeflow Connect</div><div class="s">Databricks Academy · Oct 2026</div></div>
             <span class="go">Verify <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           </a>
           <a class="card cert reveal" data-cat="databricks" href="assets/docs/certificates/databricks-get-started-days.pdf" target="_blank" rel="noopener" data-umami-event-item="databricks-get-started-days" data-umami-event="Certificate PDF">
@@ -884,6 +958,31 @@
           b.addEventListener('mouseleave', function () { b.style.transform = ''; });
         });
       }
+
+      // Badge carousel arrows
+      (function () {
+        var row = document.querySelector('.badges');
+        var prev = document.querySelector('.car-btn.prev'), next = document.querySelector('.car-btn.next');
+        var count = document.querySelector('.car-count');
+        if (!row || !prev || !next) return;
+        var cards = row.querySelectorAll('.badge');
+        function step() { var c = cards[0]; return c ? c.getBoundingClientRect().width + 22 : 300; }
+        function update() {
+          var max = row.scrollWidth - row.clientWidth - 2;
+          prev.disabled = row.scrollLeft <= 2;
+          next.disabled = row.scrollLeft >= max;
+          row.style.setProperty('--fl', prev.disabled ? '0px' : '36px');
+          row.style.setProperty('--fr', next.disabled ? '0px' : '36px');
+          var first = Math.round(row.scrollLeft / step()) + 1;
+          var shown = Math.min(cards.length, Math.round((row.scrollLeft + row.clientWidth) / step()));
+          if (count) count.textContent = first + '–' + shown + ' of ' + cards.length;
+        }
+        prev.addEventListener('click', function () { row.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }); });
+        next.addEventListener('click', function () { row.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }); });
+        row.addEventListener('scroll', update, { passive: true });
+        addEventListener('resize', update);
+        update();
+      })();
 
       // Certificate filter
       var fbtns = document.querySelectorAll('.filters button');
